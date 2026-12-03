@@ -149,7 +149,8 @@ class Gallery(db.Model):
     )
 
     def __repr__(self):
-        return f"<Gallery {self.name} (Project ID: {self.project_id})>"
+
+        return f"<Gallery {self.name} (Project ID: {self.project_id or self.unit_id})>"
     
     def to_json(self):
         return {

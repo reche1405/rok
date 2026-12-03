@@ -46,15 +46,15 @@
 
 
     
-    --color-ink: rgb(11, 22, 35);
-    --color-ink-soft: #213142;
+    --color-ink: rgb(4, 28, 64);
+    --color-ink-soft: rgb(22, 58, 110);
     --color-soft: rgb(244, 239, 231);
     --color-pale: rgb(252,252,252);
     --color-white: #ffffff;
     --color-grey: rgb(196, 196, 196);
     --color-stone: #ddd1bc;
-    --color-gold: #cba968;
-    --color-gold-deep: #9a7441;
+    --color-gold: #b09165ff;
+    --color-gold-deep: rgb(148, 102, 39);
     --color-border-soft: #0b16231c;
     --color-border-grey: rgba(170, 170, 170, .3);
 
@@ -367,7 +367,7 @@ header {
     padding-top:.5rem;
     max-width:70px;
 }
-header .nav-logo, .mobile-menu .nav-logo {
+header .nav-logo, .mobile-menu .nav-logo, footer .nav-logo {
     filter: brightness(0) invert(1);
 }
 
@@ -431,6 +431,9 @@ header .nav-logo, .mobile-menu .nav-logo {
     text-transform: uppercase;
     line-height: 1;
     font-family: var(--ff-display);
+}
+.ink-text {
+    color:var(--color-ink);
 }
 .white-text {
     color: var(--color-white);
@@ -585,6 +588,8 @@ header .nav-logo, .mobile-menu .nav-logo {
     border-top:none;
     border-right:none;
     position:relative;
+    border-radius: .5rem;
+    overflow:clip;
 
     &.clear {
         background-color: color-mix(in srgb, var(--color-ink-soft) 50%, transparent 50%);
@@ -599,6 +604,7 @@ header .nav-logo, .mobile-menu .nav-logo {
     &.soft {
         background-color: var(--color-soft);
         border-color:var(--color-soft);
+        color:var(--color-ink);
 
     }
     & a:any-link {
@@ -716,6 +722,20 @@ header .nav-logo, .mobile-menu .nav-logo {
 
     }
 
+}
+
+
+.wave-container {
+    container-type: inline-size;
+}
+svg.wave {
+    height:300px;
+    width:100%;
+}
+@container(width < 600px) {
+    svg.wave {
+        height: 150px;
+    }
 }
 section:not(.no-pad) {
     padding-inline:.65rem;
@@ -847,9 +867,10 @@ section.pale {
 }
 
 .cta, a.cta {
-    padding: .35rem 1rem;
+    padding: .45rem 1rem;
     font-size:.9rem;
     border:1px solid;
+    border-radius:.25rem;
     font-size:.8rem;
     font-weight: var(--fw-semibold);
     letter-spacing: 1px;
@@ -1012,9 +1033,9 @@ ol.process {
 
 .shadow-3 {
     box-shadow: 
-    0 1px 2px rgba(11, 22, 35, 0.06),
-    0 6px 11px rgba(11, 22, 35, 0.08),
-    0 16px 27px rgba(11, 22, 35, 0.12);
+    0 1px 2px rgba(11, 22, 35, 0.03),
+    0 6px 11px rgba(11, 22, 35, 0.04),
+    0 16px 27px rgba(11, 22, 35, 0.06);
 }
 
 .shadow-4 {
